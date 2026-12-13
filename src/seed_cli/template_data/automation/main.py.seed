@@ -1,0 +1,14 @@
+import argparse
+import logging
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the example automation task.")
+    parser.add_argument("--name", default="world", help="Name used in the example task.")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    logging.info("Hello, %s. The example task finished.", args.name)
+
+
+if __name__ == "__main__":
+    main()

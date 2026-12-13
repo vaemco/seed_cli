@@ -1,0 +1,1 @@
+"""SeedCLI project scaffolding."""

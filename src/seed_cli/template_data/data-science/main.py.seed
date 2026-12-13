@@ -1,0 +1,17 @@
+import csv
+from pathlib import Path
+from statistics import mean
+
+SAMPLE = Path(__file__).parent / "data" / "raw" / "sample.csv"
+
+
+def main() -> None:
+    with SAMPLE.open(encoding="utf-8", newline="") as stream:
+        values = [float(row["value"]) for row in csv.DictReader(stream)]
+
+    print(f"Rows: {len(values)}")
+    print(f"Mean value: {mean(values):.2f}")
+
+
+if __name__ == "__main__":
+    main()

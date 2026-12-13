@@ -1,0 +1,25 @@
+import json
+from pathlib import Path
+from statistics import linear_regression, mean
+
+MODEL_PATH = Path(__file__).parent / "models" / "linear.json"
+
+
+def main() -> None:
+    train_x = [1.0, 2.0, 3.0, 4.0]
+    train_y = [2.4, 4.2, 6.1, 8.3]
+    holdout = [(5.0, 10.1), (6.0, 12.3)]
+    slope, intercept = linear_regression(train_x, train_y)
+    mae = mean(abs(slope * x + intercept - y) for x, y in holdout)
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    MODEL_PATH.write_text(
+        json.dumps({"slope": slope, "intercept": intercept, "holdout_mae": mae}, indent=2)
+        + "\n",
+        encoding="utf-8",
+    )
+    print(f"Holdout mean absolute error: {mae:.3f}")
+    print(f"Model saved to {MODEL_PATH}")
+
+
+if __name__ == "__main__":
+    main()

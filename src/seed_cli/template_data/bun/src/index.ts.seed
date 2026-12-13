@@ -1,0 +1,15 @@
+const server = Bun.serve({
+  hostname: "127.0.0.1",
+  port: 3000,
+  routes: {
+    "/": new Response("<h1>Bun starter</h1>", {
+      headers: { "content-type": "text/html; charset=utf-8" },
+    }),
+    "/health": Response.json({ status: "ok" }),
+  },
+  fetch() {
+    return new Response("Not found", { status: 404 });
+  },
+});
+
+console.log(`Listening at ${server.url}`);

@@ -1,0 +1,5 @@
+import streamlit as st
+
+st.title("Sample dashboard")
+units = st.slider("Units", 0, 100, 25)
+st.metric("Estimated total", f"${units * 2.5:.2f}")
